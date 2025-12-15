@@ -259,274 +259,240 @@
     }
 
     .app-icon-label {
-      font-size: 13px;
-      color: #333;
+      font-size: 12px;
+      color: var(--color-surface);
       text-align: center;
-      font-weight: 600;
-      text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
-    }
-
-    .logout-btn {
-      background: var(--color-surface);
-      border: 2px solid var(--color-primary);
-      color: var(--color-primary);
-      padding: 12px 30px;
-      border-radius: 20px;
-      font-size: 16px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
       font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-      transition: all 0.3s ease;
     }
 
-    .logout-btn:active {
-      transform: scale(0.95);
+    .app-other .app-icon-image {
+      background: linear-gradient(135deg, #90CAF9 0%, #64B5F6 100%);
     }
 
-    /* Modal de App Bloqueada */
-    .blocked-modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.5);
-      z-index: 1000;
+    .app-locked {
+      position: relative;
+    }
+
+    .app-lock-icon {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-    }
-
-    .blocked-modal.show {
-      display: flex;
-    }
-
-    .blocked-content {
-      background: linear-gradient(135deg, #FFF5E6 0%, #FFE0B2 100%);
-      border-radius: 30px;
-      padding: 35px 25px;
-      text-align: center;
-      max-width: 300px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      animation: bounceIn 0.4s;
-    }
-
-    @keyframes bounceIn {
-      0% { transform: scale(0.3); opacity: 0; }
-      50% { transform: scale(1.05); }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .blocked-plant {
-      font-size: 80px;
-      margin-bottom: 15px;
-      animation: wiggle 1s infinite;
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-5deg); }
-      50% { transform: rotate(5deg); }
-    }
-
-    .blocked-text {
-      font-size: 20px;
-      color: #FF6F00;
-      font-weight: bold;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-
-    .blocked-subtext {
-      font-size: 16px;
-      color: #FF8F00;
-      margin-bottom: 20px;
-    }
-
-    .blocked-button {
-      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-      color: white;
-      border: none;
-      padding: 15px 40px;
-      border-radius: 25px;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(102, 187, 106, 0.3);
-      transition: transform 0.2s;
-    }
-
-    .blocked-button:active {
-      transform: scale(0.95);
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
     /* DetoxTime App */
     .detox-app {
+      background: linear-gradient(180deg, var(--color-primary-lighter) 0%, #DCEDC8 100%);
+      min-height: 100%;
+      padding: 20px;
       display: none;
-      height: 100%;
-      background: linear-gradient(180deg, #E1F5FE 0%, #B3E5FC 100%);
     }
 
     .detox-app.active {
-      display: flex;
-      flex-direction: column;
+      display: block;
     }
 
     .detox-header {
-      padding: 20px;
-      text-align: center;
-      background: rgba(255,255,255,0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
     }
 
     .detox-title {
       font-size: 28px;
       font-weight: bold;
       color: var(--color-text);
-      margin-bottom: 5px;
     }
 
-    .detox-subtitle {
-      font-size: 16px;
-      color: var(--color-primary-dark);
-    }
-
-    .main-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px;
+    .close-btn {
+      background: var(--color-surface);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-size: 20px;
     }
 
     .plant-display {
       background: var(--color-surface);
-      border-radius: 25px;
+      border-radius: 30px;
       padding: 30px;
       text-align: center;
       margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
     }
 
-    .plant-character {
+    .main-plant {
       font-size: 100px;
       margin-bottom: 15px;
-      animation: grow 2s ease-in-out infinite;
+      animation: float 3s ease-in-out infinite;
     }
 
-    @keyframes grow {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    .plant-message {
-      font-size: 18px;
-      color: var(--color-primary);
-      font-weight: bold;
-      margin-bottom: 10px;
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
 
     .plant-level {
-      font-size: 14px;
-      color: var(--color-primary-light);
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--color-text);
+      margin-bottom: 8px;
     }
 
-    .main-buttons {
+    .plant-message {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+    }
+
+    .stars-display {
+      background: var(--color-accent);
+      border-radius: 20px;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(255, 213, 79, 0.3);
+    }
+
+    .stars-count {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--color-text);
+    }
+
+    .menu-buttons {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 15px;
       margin-bottom: 20px;
     }
 
-    .main-button {
+    .menu-btn {
       background: var(--color-surface);
       border: none;
       border-radius: 20px;
-      padding: 25px 15px;
+      padding: 20px 15px;
+      text-align: center;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: transform 0.2s;
-      text-align: center;
+      transition: all 0.2s;
     }
 
-    .main-button:active {
+    .menu-btn:active {
       transform: scale(0.95);
     }
 
-    .main-button-icon {
-      font-size: 40px;
+    .menu-btn-icon {
+      font-size: 32px;
       margin-bottom: 8px;
     }
 
-    .main-button-text {
-      font-size: 16px;
+    .menu-btn-label {
+      font-size: 12px;
       font-weight: bold;
-      color: #333;
+      color: var(--color-text);
     }
 
-    /* Misiones */
+    .logout-btn {
+      background: var(--color-error);
+      color: var(--color-surface);
+      border: none;
+      border-radius: 20px;
+      padding: 15px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+    }
+
+    /* Misiones Screen */
     .missions-screen {
+      background: linear-gradient(180deg, var(--color-primary-lighter) 0%, #DCEDC8 100%);
+      min-height: 100%;
+      padding: 20px;
       display: none;
-      height: 100%;
-      background: linear-gradient(180deg, #FFF9C4 0%, #FFF59D 100%);
-      flex-direction: column;
     }
 
     .missions-screen.active {
-      display: flex;
+      display: block;
     }
 
     .screen-header {
-      padding: 20px;
-      text-align: center;
-      background: rgba(255,255,255,0.6);
-      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
     }
 
-    .back-button {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
+    .back-btn {
       background: var(--color-surface);
       border: none;
+      border-radius: 50%;
       width: 40px;
       height: 40px;
-      border-radius: 50%;
-      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-size: 20px;
     }
 
     .screen-title {
-      font-size: 24px;
+      font-size: 28px;
       font-weight: bold;
-      color: var(--color-accent-dark);
+      color: var(--color-text);
+      flex: 1;
     }
 
     .missions-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
     }
 
     .mission-card {
       background: var(--color-surface);
       border-radius: 20px;
       padding: 20px;
-      margin-bottom: 15px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      cursor: pointer;
-      transition: transform 0.2s;
       display: flex;
       align-items: center;
       gap: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.2s;
     }
 
     .mission-card:active {
       transform: scale(0.98);
     }
 
+    .mission-card.mission-completed {
+      opacity: 0.7;
+      background: var(--color-primary-lighter);
+    }
+
     .mission-icon {
-      font-size: 45px;
-      flex-shrink: 0;
+      font-size: 48px;
     }
 
     .mission-info {
@@ -536,172 +502,77 @@
     .mission-title {
       font-size: 18px;
       font-weight: bold;
-      color: #333;
+      color: var(--color-text);
       margin-bottom: 5px;
     }
 
     .mission-status {
       font-size: 14px;
-      color: var(--color-primary);
+      color: var(--color-text-secondary);
     }
 
-    .mission-completed {
-      opacity: 0.6;
-    }
-
-    .mission-completed .mission-status {
-      color: var(--color-accent-dark);
-    }
-
-    /* Detalle de Misión */
+    /* Mission Detail */
     .mission-detail {
+      background: linear-gradient(180deg, var(--color-primary-lighter) 0%, #DCEDC8 100%);
+      min-height: 100%;
+      padding: 20px;
       display: none;
-      height: 100%;
-      background: linear-gradient(180deg, #F3E5F5 0%, #E1BEE7 100%);
-      flex-direction: column;
     }
 
     .mission-detail.active {
-      display: flex;
+      display: block;
     }
 
-    .mission-detail-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 30px 20px;
+    .detail-content {
+      background: var(--color-surface);
+      border-radius: 30px;
+      padding: 40px 30px;
       text-align: center;
+      margin-top: 40px;
     }
 
-    .mission-detail-icon {
-      font-size: 120px;
+    .detail-icon {
+      font-size: 100px;
       margin-bottom: 20px;
     }
 
-    .mission-detail-title {
-      font-size: 26px;
+    .detail-title {
+      font-size: 24px;
       font-weight: bold;
-      color: #7B1FA2;
+      color: var(--color-text);
       margin-bottom: 15px;
-      line-height: 1.3;
     }
 
-    .mission-detail-description {
-      font-size: 18px;
-      color: #8E24AA;
+    .detail-description {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
       margin-bottom: 30px;
-      line-height: 1.5;
     }
 
-    .complete-button {
-      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-      color: white;
+    .complete-btn {
+      background: var(--color-success);
+      color: var(--color-surface);
       border: none;
-      padding: 20px 50px;
-      border-radius: 30px;
-      font-size: 22px;
+      border-radius: 25px;
+      padding: 18px 40px;
+      font-size: 18px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(102, 187, 106, 0.4);
-      transition: transform 0.2s;
-    }
-
-    .complete-button:active {
-      transform: scale(0.95);
-    }
-
-    /* Celebración */
-    .celebration {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
+      box-shadow: 0 4px 16px rgba(102, 187, 106, 0.3);
       width: 100%;
-      height: 100%;
-      background: rgba(255,255,255,0.95);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
     }
 
-    .celebration.show {
-      display: flex;
-      animation: fadeIn 0.3s;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .celebration-plant {
-      font-size: 150px;
-      animation: celebrate 0.6s ease-in-out;
-    }
-
-    @keyframes celebrate {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.2) rotate(-10deg); }
-      75% { transform: scale(1.2) rotate(10deg); }
-    }
-
-    .celebration-text {
-      font-size: 32px;
-      font-weight: bold;
-      color: var(--color-primary);
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    .confetti {
-      position: absolute;
-      font-size: 30px;
-      animation: fall 2s linear;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(100vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* Recompensas */
+    /* Rewards Screen */
     .rewards-screen {
+      background: linear-gradient(180deg, var(--color-primary-lighter) 0%, #DCEDC8 100%);
+      min-height: 100%;
+      padding: 20px;
       display: none;
-      height: 100%;
-      background: linear-gradient(180deg, #FFE0B2 0%, #FFCC80 100%);
-      flex-direction: column;
     }
 
     .rewards-screen.active {
-      display: flex;
-    }
-
-    .rewards-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px;
-    }
-
-    .stars-display {
-      background: var(--color-surface);
-      border-radius: 20px;
-      padding: 25px;
-      text-align: center;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .stars-count {
-      font-size: 50px;
-      margin-bottom: 10px;
-    }
-
-    .stars-label {
-      font-size: 20px;
-      font-weight: bold;
-      color: #FF6F00;
+      display: block;
     }
 
     .decorations-grid {
@@ -713,100 +584,98 @@
     .decoration-card {
       background: var(--color-surface);
       border-radius: 20px;
-      padding: 20px;
+      padding: 25px 20px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      cursor: pointer;
-      transition: transform 0.2s;
     }
 
-    .decoration-card:active {
-      transform: scale(0.95);
+    .decoration-card.decoration-locked {
+      opacity: 0.5;
     }
 
     .decoration-icon {
-      font-size: 50px;
-      margin-bottom: 10px;
+      font-size: 60px;
+      margin-bottom: 12px;
     }
 
     .decoration-name {
       font-size: 16px;
       font-weight: bold;
-      color: #333;
-      margin-bottom: 5px;
+      color: var(--color-text);
+      margin-bottom: 8px;
     }
 
     .decoration-cost {
       font-size: 14px;
-      color: #FF8F00;
+      color: var(--color-text-secondary);
     }
 
-    .decoration-locked {
-      opacity: 0.5;
-    }
-
-    /* Progreso */
+    /* Progress Screen */
     .progress-screen {
+      background: linear-gradient(180deg, var(--color-primary-lighter) 0%, #DCEDC8 100%);
+      min-height: 100%;
+      padding: 20px;
       display: none;
-      height: 100%;
-      background: linear-gradient(180deg, #C5E1A5 0%, #AED581 100%);
-      flex-direction: column;
     }
 
     .progress-screen.active {
-      display: flex;
+      display: block;
     }
 
-    .progress-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 30px 20px;
-    }
-
-    .progress-plant {
+    .progress-card {
+      background: var(--color-surface);
+      border-radius: 25px;
+      padding: 30px;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
     }
 
     .progress-plant-icon {
-      font-size: 120px;
+      font-size: 80px;
       margin-bottom: 15px;
     }
 
     .progress-stage {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
-      color: #33691E;
+      color: var(--color-text);
+      margin-bottom: 10px;
+    }
+
+    .progress-description {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
     }
 
     .growth-stages {
-      background: var(--color-surface);
-      border-radius: 20px;
-      padding: 25px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .stage-item {
+      background: var(--color-surface);
+      border-radius: 15px;
+      padding: 15px;
       display: flex;
       align-items: center;
       gap: 15px;
-      padding: 15px;
-      margin-bottom: 10px;
-      border-radius: 15px;
-      background: #F1F8E9;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
     .stage-item.completed {
-      background: #DCEDC8;
+      background: var(--color-primary-lighter);
     }
 
     .stage-item.current {
-      background: #C5E1A5;
-      border: 2px solid #7CB342;
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 4px 12px rgba(102, 187, 106, 0.2);
     }
 
     .stage-icon {
-      font-size: 35px;
+      font-size: 40px;
     }
 
     .stage-info {
@@ -816,40 +685,99 @@
     .stage-name {
       font-size: 16px;
       font-weight: bold;
-      color: #33691E;
+      color: var(--color-text);
     }
 
     .stage-check {
       font-size: 24px;
-      color: var(--color-primary);
     }
 
-    .alert {
-      background: var(--color-primary-lighter);
-      border: 2px solid var(--color-primary);
-      color: var(--color-text);
-      padding: 15px;
-      border-radius: 15px;
-      margin-bottom: 20px;
+    /* Modals */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--color-surface);
+      border-radius: 30px;
+      padding: 30px;
+      max-width: 90%;
+      width: 340px;
       text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal-icon {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--color-text);
+      margin-bottom: 10px;
+    }
+
+    .modal-text {
       font-size: 16px;
-      font-weight: 600;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-btn {
+      background: var(--color-primary);
+      color: var(--color-surface);
+      border: none;
+      border-radius: 20px;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Celebration */
+    .celebration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2000;
       display: none;
     }
 
-    .alert.show {
+    .celebration.show {
       display: block;
-      animation: slideIn 0.3s ease-out;
     }
 
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
+    .confetti {
+      position: absolute;
+      font-size: 30px;
+      animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
       to {
-        opacity: 1;
-        transform: translateY(0);
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
       }
     }
   </style>
@@ -862,178 +790,160 @@
      <div class="screen-content">
       
       <!-- Pantalla de Selección de Perfil -->
-      <div class="profile-selection" id="profileSelection">
-        <div class="profile-header">
-          <div class="profile-title">¡Hola! 🌱</div>
-          <div class="profile-subtitle">¿Quién eres tú?</div>
+      <div id="profileSelection" class="profile-selection">
+       <div class="profile-header">
+        <div class="profile-title">👋 ¡Hola!</div>
+        <div class="profile-subtitle">¿Quién eres?</div>
+       </div>
+       <div class="profiles-grid" id="profilesGrid">
+        <!-- Los perfiles se cargarán dinámicamente aquí -->
+       </div>
+       <div id="noProfiles" class="no-profiles" style="display: none;">
+        <div class="no-profiles-text">
+         👨‍👩‍👧‍👦 Aún no tienes perfiles creados.<br>
+         Pídele a tus papás que te creen uno en la app de padres.
         </div>
-
-        <div id="profiles-container">
-          <!-- Los perfiles se cargarán aquí -->
-        </div>
-
-        <div class="no-profiles" id="no-profiles" style="display: none;">
-          <div style="font-size: 60px; margin-bottom: 15px;">🌿</div>
-          <div class="no-profiles-text">
-            Aún no hay perfiles creados.<br>
-            Pide a tus papás que creen tu perfil en la app de padres.
-          </div>
-        </div>
+       </div>
       </div>
 
       <!-- Home Screen -->
-      <div class="home-screen" id="homeScreen">
-        <div class="home-header">
-          <div class="home-time" id="homeTime">10:30</div>
-          <div class="home-date" id="homeDate">Lunes, 15 de Abril</div>
+      <div id="homeScreen" class="home-screen">
+       <div class="home-header">
+        <div class="home-time" id="currentTime">10:30</div>
+        <div class="home-date" id="currentDate">Domingo, 15 de diciembre</div>
+       </div>
+
+       <div class="time-status">
+        <div class="time-used">Tiempo usado hoy: <span id="timeUsed">0 min</span></div>
+        <div class="time-remaining" id="timeRemaining">2h 0min restantes</div>
+       </div>
+
+       <div class="apps-grid">
+        <div class="app-icon app-detox" data-app="detox">
+         <div class="app-icon-image">🌱</div>
+         <div class="app-icon-label">DetoxTime</div>
+        </div>
+        
+        <div class="app-icon app-other app-locked" data-app="youtube">
+         <div class="app-icon-image">📺</div>
+         <div class="app-lock-icon">🔒</div>
+         <div class="app-icon-label">YouTube</div>
         </div>
 
-        <div class="time-status">
-          <div class="time-used">Has usado: <span id="timeUsed">0 min</span></div>
-          <div class="time-remaining">Te quedan: <span id="timeRemaining">2h</span></div>
+        <div class="app-icon app-other app-locked" data-app="tiktok">
+         <div class="app-icon-image">🎵</div>
+         <div class="app-lock-icon">🔒</div>
+         <div class="app-icon-label">TikTok</div>
         </div>
 
-        <div class="apps-grid">
-          <div class="app-icon app-detox" data-app="detox">
-            <div class="app-icon-image">🌱</div>
-            <div class="app-icon-label">Mi Plantita</div>
-          </div>
-          <div class="app-icon" data-app="blocked">
-            <div class="app-icon-image" style="background: linear-gradient(135deg, #EF5350 0%, #E57373 100%);">🐉</div>
-            <div class="app-icon-label">Juegos</div>
-          </div>
-          <div class="app-icon" data-app="blocked">
-            <div class="app-icon-image" style="background: linear-gradient(135deg, #42A5F5 0%, #64B5F6 100%);">🏎️</div>
-            <div class="app-icon-label">Carreras</div>
-          </div>
-          <div class="app-icon" data-app="blocked">
-            <div class="app-icon-image" style="background: linear-gradient(135deg, #AB47BC 0%, #BA68C8 100%);">🎨</div>
-            <div class="app-icon-label">Dibujos</div>
-          </div>
-          <div class="app-icon" data-app="blocked">
-            <div class="app-icon-image" style="background: linear-gradient(135deg, #FF7043 0%, #FF8A65 100%);">📺</div>
-            <div class="app-icon-label">Videos</div>
-          </div>
-          <div class="app-icon" data-app="blocked">
-            <div class="app-icon-image" style="background: linear-gradient(135deg, #FFA726 0%, #FFB74D 100%);">🏗️</div>
-            <div class="app-icon-label">Construye</div>
-          </div>
+        <div class="app-icon app-other app-locked" data-app="instagram">
+         <div class="app-icon-image">📷</div>
+         <div class="app-lock-icon">🔒</div>
+         <div class="app-icon-label">Instagram</div>
         </div>
 
-        <button class="logout-btn" id="logoutBtn">Cambiar de Usuario</button>
-      </div>
-
-      <!-- Modal de App Bloqueada -->
-      <div class="blocked-modal" id="blockedModal">
-        <div class="blocked-content">
-          <div class="blocked-plant">🌿</div>
-          <div class="blocked-text">¡Esta app está bloqueada por ahora!</div>
-          <div class="blocked-subtext">Completa misiones para ganar tiempo</div>
-          <button class="blocked-button" id="closeBlockedModal">¡Entendido!</button>
+        <div class="app-icon app-other app-locked" data-app="games">
+         <div class="app-icon-image">🎮</div>
+         <div class="app-lock-icon">🔒</div>
+         <div class="app-icon-label">Juegos</div>
         </div>
+
+        <div class="app-icon app-other app-locked" data-app="netflix">
+         <div class="app-icon-image">🎬</div>
+         <div class="app-lock-icon">🔒</div>
+         <div class="app-icon-label">Netflix</div>
+        </div>
+       </div>
       </div>
 
       <!-- DetoxTime App -->
-      <div class="detox-app" id="detoxApp">
-        <div class="detox-header">
-          <div class="detox-title" id="welcomeMessage">¡Hola!</div>
-          <div class="detox-subtitle">Tu plantita te espera</div>
-        </div>
-        <div class="main-content">
-          <div class="plant-display">
-            <div class="plant-character" id="mainPlant">🌱</div>
-            <div class="plant-message" id="plantMessage">¡Sigue creciendo!</div>
-            <div class="plant-level" id="plantLevel">Nivel: Brote Feliz</div>
-          </div>
-          <div class="main-buttons">
-            <button class="main-button" id="goToMissions">
-              <div class="main-button-icon">✨</div>
-              <div class="main-button-text">Misiones del Día</div>
-            </button>
-            <button class="main-button" id="goToRewards">
-              <div class="main-button-icon">🎁</div>
-              <div class="main-button-text">Tus Recompensas</div>
-            </button>
-            <button class="main-button" id="goToProgress">
-              <div class="main-button-icon">📈</div>
-              <div class="main-button-text">Tu Planta Crece</div>
-            </button>
-            <button class="main-button" id="closePlantView">
-              <div class="main-button-icon">🏠</div>
-              <div class="main-button-text">Volver al Inicio</div>
-            </button>
-          </div>
-        </div>
+      <div id="detoxApp" class="detox-app">
+       <div class="detox-header">
+        <div class="detox-title">🌱 Mi Planta</div>
+        <button class="close-btn" id="closePlantView">✕</button>
+       </div>
+
+       <div class="plant-display">
+        <div class="main-plant" id="mainPlant">🌱</div>
+        <div class="plant-level" id="plantLevel">Nivel: Semilla</div>
+        <div class="plant-message" id="plantMessage">¡Sigue creciendo!</div>
+       </div>
+
+       <div class="stars-display">
+        <span style="font-size: 32px;">⭐</span>
+        <span class="stars-count" id="starsCount">0</span>
+       </div>
+
+       <div class="menu-buttons">
+        <button class="menu-btn" id="goToMissions">
+         <div class="menu-btn-icon">🎯</div>
+         <div class="menu-btn-label">Misiones</div>
+        </button>
+        <button class="menu-btn" id="goToRewards">
+         <div class="menu-btn-icon">🎁</div>
+         <div class="menu-btn-label">Premios</div>
+        </button>
+        <button class="menu-btn" id="goToProgress">
+         <div class="menu-btn-icon">📊</div>
+         <div class="menu-btn-label">Progreso</div>
+        </button>
+       </div>
+
+       <button class="logout-btn" id="logoutBtn">🚪 Salir</button>
       </div>
 
-      <!-- Pantalla de Misiones -->
-      <div class="missions-screen" id="missionsScreen">
-        <div class="screen-header">
-          <button class="back-button" id="backFromMissions">←</button>
-          <div class="screen-title">Misiones del Día</div>
-        </div>
-        <div class="missions-content" id="missionsContent">
-          <!-- Las misiones se cargarán dinámicamente -->
-        </div>
+      <!-- Missions Screen -->
+      <div id="missionsScreen" class="missions-screen">
+       <div class="screen-header">
+        <button class="back-btn" id="backFromMissions">←</button>
+        <div class="screen-title">🎯 Misiones</div>
+       </div>
+       <div class="missions-content" id="missionsContent">
+        <!-- Las misiones se cargarán dinámicamente aquí -->
+       </div>
       </div>
 
-      <!-- Detalle de Misión -->
-      <div class="mission-detail" id="missionDetail">
-        <div class="screen-header">
-          <button class="back-button" id="backFromDetail">←</button>
-          <div class="screen-title">Tu Misión</div>
-        </div>
-        <div class="mission-detail-content">
-          <div class="mission-detail-icon" id="detailIcon">🟡</div>
-          <div class="mission-detail-title" id="detailTitle">¡Encuentra algo amarillo!</div>
-          <div class="mission-detail-description" id="detailDescription">
-            Busca en tu casa algo que sea de color amarillo.
-          </div>
-          <button class="complete-button" id="completeMission">¡Listo!</button>
-        </div>
+      <!-- Mission Detail -->
+      <div id="missionDetail" class="mission-detail">
+       <div class="screen-header">
+        <button class="back-btn" id="backFromDetail">←</button>
+        <div class="screen-title">Misión</div>
+       </div>
+       <div class="detail-content">
+        <div class="detail-icon" id="detailIcon">📚</div>
+        <div class="detail-title" id="detailTitle">Título de Misión</div>
+        <div class="detail-description" id="detailDescription">Descripción de la misión...</div>
+        <button class="complete-btn" id="completeMission">¡Completar Misión! 🎉</button>
+       </div>
       </div>
 
-      <!-- Celebración -->
-      <div class="celebration" id="celebration">
-        <div class="celebration-plant">🌱✨</div>
-        <div class="celebration-text">
-          ¡Increíble trabajo!<br>
-          Tu planta creció un poco más
-        </div>
+      <!-- Rewards Screen -->
+      <div id="rewardsScreen" class="rewards-screen">
+       <div class="screen-header">
+        <button class="back-btn" id="backFromRewards">←</button>
+        <div class="screen-title">🎁 Premios</div>
+       </div>
+       <div class="decorations-grid" id="decorationsGrid">
+        <!-- Las decoraciones se cargarán dinámicamente aquí -->
+       </div>
       </div>
 
-      <!-- Recompensas -->
-      <div class="rewards-screen" id="rewardsScreen">
-        <div class="screen-header">
-          <button class="back-button" id="backFromRewards">←</button>
-          <div class="screen-title">Tus Recompensas</div>
-        </div>
-        <div class="rewards-content">
-          <div class="stars-display">
-            <div class="stars-count">⭐ <span id="starsCount">0</span></div>
-            <div class="stars-label">Estrellas Ganadas</div>
-          </div>
-          <div class="decorations-grid" id="decorationsGrid">
-            <!-- Las decoraciones se cargarán dinámicamente -->
-          </div>
-        </div>
-      </div>
+      <!-- Progress Screen -->
+      <div id="progressScreen" class="progress-screen">
+       <div class="screen-header">
+        <button class="back-btn" id="backFromProgress">←</button>
+        <div class="screen-title">📊 Tu Progreso</div>
+       </div>
+       
+       <div class="progress-card">
+        <div class="progress-plant-icon" id="progressPlantIcon">🌱</div>
+        <div class="progress-stage" id="progressStage">Semilla</div>
+        <div class="progress-description">¡Estás comenzando tu aventura!</div>
+       </div>
 
-      <!-- Progreso -->
-      <div class="progress-screen" id="progressScreen">
-        <div class="screen-header">
-          <button class="back-button" id="backFromProgress">←</button>
-          <div class="screen-title">Tu Planta Crece</div>
-        </div>
-        <div class="progress-content">
-          <div class="progress-plant">
-            <div class="progress-plant-icon" id="progressPlantIcon">🌱</div>
-            <div class="progress-stage" id="progressStage">Brote Feliz</div>
-          </div>
-          <div class="growth-stages" id="growthStages">
-            <!-- Las etapas se cargarán dinámicamente -->
-          </div>
-        </div>
+       <div class="growth-stages" id="growthStages">
+        <!-- Las etapas se cargarán dinámicamente aquí -->
+       </div>
       </div>
 
      </div>
@@ -1041,158 +951,181 @@
    </div>
   </div>
 
+  <!-- Modal Bloqueado -->
+  <div id="blockedModal" class="modal">
+   <div class="modal-content">
+    <div class="modal-icon">🔒</div>
+    <div class="modal-title">App Bloqueada</div>
+    <div class="modal-text">Esta app está bloqueada. ¡Sigue usando DetoxTime para ganar más tiempo!</div>
+    <button class="modal-btn" id="closeBlockedModal">Entendido</button>
+   </div>
+  </div>
+
+  <!-- Celebration -->
+  <div id="celebration" class="celebration"></div>
+
   <script>
-    // ==================== VARIABLES GLOBALES ====================
+    // ==================== DATOS DE DEMOSTRACIÓN ====================
     
     let currentChild = null;
     let currentMission = null;
+
+    // Perfiles de DEMOSTRACIÓN - Siempre disponibles
+    const demoChildren = [
+      {
+        id: 'demo_1',
+        name: 'María',
+        plantType: '🌸',
+        dailyLimit: 120,
+        age: 8
+      },
+      {
+        id: 'demo_2',
+        name: 'Diego',
+        plantType: '🌿',
+        dailyLimit: 90,
+        age: 10
+      },
+      {
+        id: 'demo_3',
+        name: 'Sofía',
+        plantType: '🌻',
+        dailyLimit: 100,
+        age: 7
+      }
+    ];
+
     let childProgress = {
-      completedMissions: [],
-      stars: 0,
       level: 0,
-      timeUsed: 0,
+      stars: 0,
+      timeUsed: 1800, // 30 minutos en segundos
+      completedMissions: [],
       unlockedDecorations: []
     };
 
     const levels = [
-      { icon: '🌰', name: 'Semillita', minStars: 0 },
-      { icon: '🌱', name: 'Brote Feliz', minStars: 0 },
-      { icon: '🌿', name: 'Planta Pequeña', minStars: 6 },
-      { icon: '☘️', name: 'Planta Alegre', minStars: 12 },
-      { icon: '🌳', name: 'Planta Grande', minStars: 20 }
+      { name: 'Semilla', icon: '🌱', minStars: 0 },
+      { name: 'Brote', icon: '🌿', minStars: 5 },
+      { name: 'Planta Joven', icon: '🪴', minStars: 15 },
+      { name: 'Planta Fuerte', icon: '🌳', minStars: 30 },
+      { name: 'Árbol Majestuoso', icon: '🌲', minStars: 50 }
     ];
 
     const missions = [
-      { icon: '🟡', title: '¡Encuentra algo amarillo!', description: 'Busca en tu casa algo que sea de color amarillo. ¡Puede ser un juguete, una fruta o lo que quieras!', stars: 2 },
-      { icon: '🦘', title: 'Da 20 saltitos', description: '¡Salta como un canguro! Da 20 saltitos y cuenta cada uno. ¡Es muy divertido!', stars: 2 },
-      { icon: '🐾', title: 'Dibuja un animal', description: 'Toma un lápiz y papel, y dibuja tu animal favorito. ¡No importa cómo quede, será perfecto!', stars: 3 },
-      { icon: '🎤', title: 'Canta tu canción favorita', description: '¡Canta la canción que más te gusta! Puedes cantar fuerte o bajito, ¡como quieras!', stars: 2 },
-      { icon: '🧱', title: 'Construye una torre', description: 'Usa bloques, libros o lo que encuentres para hacer una torre. ¡A ver qué tan alta puedes hacerla!', stars: 3 },
-      { icon: '😜', title: 'Haz una cara graciosa', description: 'Mírate en un espejo y haz la cara más graciosa que puedas. ¡Seguro te vas a reír!', stars: 2 }
+      {
+        icon: '📚',
+        title: 'Leer un libro',
+        description: '¡Lee un libro durante 30 minutos! La lectura alimenta tu imaginación.',
+        stars: 3
+      },
+      {
+        icon: '🏃',
+        title: 'Hacer ejercicio',
+        description: '¡Corre, salta o juega afuera por 20 minutos! Tu cuerpo te lo agradecerá.',
+        stars: 3
+      },
+      {
+        icon: '🎨',
+        title: 'Dibujar o pintar',
+        description: '¡Crea una obra de arte! Dibuja o pinta algo bonito.',
+        stars: 2
+      },
+      {
+        icon: '🧹',
+        title: 'Ayudar en casa',
+        description: '¡Ayuda con las tareas del hogar! Ordena tu cuarto o ayuda en la cocina.',
+        stars: 2
+      },
+      {
+        icon: '🎵',
+        title: 'Tocar música',
+        description: '¡Practica un instrumento o canta! La música es maravillosa.',
+        stars: 2
+      },
+      {
+        icon: '👨‍👩‍👧',
+        title: 'Tiempo en familia',
+        description: '¡Pasa tiempo con tu familia! Juega un juego de mesa o conversa.',
+        stars: 4
+      }
     ];
 
     const decorations = [
-      { icon: '🪴', name: 'Maceta Roja', cost: 0 },
-      { icon: '🎀', name: 'Moñito Rosa', cost: 0 },
-      { icon: '✨', name: 'Hojas Brillantes', cost: 15 },
-      { icon: '😊', name: 'Carita Feliz', cost: 20 },
-      { icon: '🌟', name: 'Estrella Mágica', cost: 25 },
-      { icon: '👑', name: 'Coronita Dorada', cost: 30 }
+      { name: 'Regadera de Oro', icon: '🚿', cost: 5 },
+      { name: 'Maceta Especial', icon: '🏺', cost: 10 },
+      { name: 'Sol Brillante', icon: '☀️', cost: 15 },
+      { name: 'Mariposa Mágica', icon: '🦋', cost: 20 },
+      { name: 'Arcoíris', icon: '🌈', cost: 25 },
+      { name: 'Corona de Flores', icon: '👑', cost: 30 }
     ];
 
     // ==================== INICIALIZACIÓN ====================
 
     function initApp() {
-      updateTime();
-      setInterval(updateTime, 60000);
+      loadChildProgress();
+      renderProfiles();
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
       setupEventListeners();
-      loadProfiles();
-      checkSession();
     }
 
-    function updateTime() {
-      const now = new Date();
-      const hours = now.getHours().toString().padStart(2, '0');
-      const minutes = now.getMinutes().toString().padStart(2, '0');
-      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    function loadChildProgress() {
+      const saved = localStorage.getItem('childProgress_standalone');
+      if (saved) {
+        childProgress = JSON.parse(saved);
+      }
+    }
+
+    function saveChildProgress() {
+      localStorage.setItem('childProgress_standalone', JSON.stringify(childProgress));
+    }
+
+    // ==================== PERFILES - SIEMPRE CON DEMOS ====================
+
+    function renderProfiles() {
+      const container = document.getElementById('profilesGrid');
       
-      document.getElementById('homeTime').textContent = `${hours}:${minutes}`;
-      document.getElementById('homeDate').textContent = `${days[now.getDay()]}, ${now.getDate()} de ${months[now.getMonth()]}`;
-    }
-
-    function checkSession() {
-      const sessionData = localStorage.getItem('familiasp_child_session');
-      if (sessionData) {
-        currentChild = JSON.parse(sessionData);
-        loadChildProgress();
-        showHomeScreen();
-      }
-    }
-
-    // ==================== PERFILES ====================
-
-    function loadProfiles() {
-      const familyMembers = JSON.parse(localStorage.getItem('familiasp_members') || '[]');
-      const container = document.getElementById('profiles-container');
-      const noProfiles = document.getElementById('no-profiles');
-
-      if (familyMembers.length === 0) {
-        container.innerHTML = '';
-        noProfiles.style.display = 'block';
-        return;
-      }
-
-      noProfiles.style.display = 'none';
-      const profilesGrid = document.createElement('div');
-      profilesGrid.className = 'profiles-grid';
-
-      familyMembers.forEach(member => {
-        const profileCard = document.createElement('div');
-        profileCard.className = 'profile-card';
-        profileCard.onclick = () => selectProfile(member);
+      // SIEMPRE usar perfiles de demostración
+      container.innerHTML = '';
+      
+      demoChildren.forEach(child => {
+        const card = document.createElement('div');
+        card.className = 'profile-card';
+        card.onclick = () => selectProfile(child);
         
-        profileCard.innerHTML = `
-          <div class="profile-plant">🌱</div>
-          <div class="profile-name">${member.name}</div>
-          <div class="profile-status">${member.age} años</div>
+        card.innerHTML = `
+          <div class="profile-plant">${child.plantType}</div>
+          <div class="profile-name">${child.name}</div>
+          <div class="profile-status">Toca para entrar</div>
         `;
         
-        profilesGrid.appendChild(profileCard);
+        container.appendChild(card);
       });
-
-      container.innerHTML = '';
-      container.appendChild(profilesGrid);
     }
 
-    function selectProfile(member) {
-      currentChild = member;
-      localStorage.setItem('familiasp_child_session', JSON.stringify(member));
-      loadChildProgress();
-      showHomeScreen();
-    }
-
-    function showHomeScreen() {
+    function selectProfile(child) {
+      currentChild = child;
       document.getElementById('profileSelection').classList.add('hidden');
       document.getElementById('homeScreen').classList.add('active');
-      updateTimeDisplay();
-      document.getElementById('welcomeMessage').textContent = `¡Hola ${currentChild.name}!`;
+      updateAllDisplays();
     }
 
     function logout() {
       currentChild = null;
-      localStorage.removeItem('familiasp_child_session');
-      saveChildProgress();
+      document.getElementById('detoxApp').classList.remove('active');
       document.getElementById('homeScreen').classList.remove('active');
       document.getElementById('profileSelection').classList.remove('hidden');
-      loadProfiles();
     }
 
-    // ==================== PROGRESO DEL NIÑO ====================
-
-    function loadChildProgress() {
-      if (!currentChild) return;
+    function updateDateTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('currentTime').textContent = `${hours}:${minutes}`;
       
-      const savedProgress = localStorage.getItem(`familiasp_child_${currentChild.id}_progress`);
-      if (savedProgress) {
-        childProgress = JSON.parse(savedProgress);
-      } else {
-        childProgress = {
-          completedMissions: [],
-          stars: 0,
-          level: 1,
-          timeUsed: 0,
-          unlockedDecorations: [0, 1]
-        };
-        saveChildProgress();
-      }
-      
-      updateAllDisplays();
-    }
-
-    function saveChildProgress() {
-      if (!currentChild) return;
-      localStorage.setItem(`familiasp_child_${currentChild.id}_progress`, JSON.stringify(childProgress));
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateStr = now.toLocaleDateString('es-ES', options);
+      document.getElementById('currentDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
     }
 
     function updateTimeDisplay() {
@@ -1200,12 +1133,12 @@
       
       const timeUsedMin = Math.floor(childProgress.timeUsed / 60);
       const timeLimit = currentChild.dailyLimit || 120;
-      const timeRemaining = timeLimit - childProgress.timeUsed;
+      const timeRemaining = Math.max(0, (timeLimit * 60) - childProgress.timeUsed);
       
       document.getElementById('timeUsed').textContent = `${timeUsedMin} min`;
       
       const hours = Math.floor(timeRemaining / 60);
-      const mins = timeRemaining % 60;
+      const mins = Math.floor(timeRemaining % 60);
       document.getElementById('timeRemaining').textContent = `${hours}h ${mins}min`;
     }
 
